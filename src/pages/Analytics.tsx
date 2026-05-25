@@ -88,10 +88,10 @@ export default function Analytics() {
 
   return (
     <DashboardLayout title="Analytics">
-      <div className="px-8 py-8 max-w-screen-xl space-y-6">
+      <div className="px-4 md:px-8 py-8 max-w-screen-xl space-y-6">
 
         {/* KPI row */}
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <KPICard
             label="Total Inventory Value"
             value={`$${summary.totalValue.toLocaleString()}`}
@@ -116,10 +116,10 @@ export default function Analytics() {
         </div>
 
         {/* Category + Status row */}
-        <div className="grid grid-cols-12 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
 
           {/* Category distribution */}
-          <div className="col-span-7 bg-white border border-gray-200 p-7">
+          <div className="lg:col-span-7 bg-white border border-gray-200 p-7">
             <div className="mb-6">
               <p className="text-xs font-medium tracking-widest uppercase text-gray-400 mb-1">
                 Category Distribution
@@ -130,7 +130,7 @@ export default function Analytics() {
           </div>
 
           {/* Inventory status */}
-          <div className="col-span-5 bg-white border border-gray-200 p-7">
+          <div className="lg:col-span-5 bg-white border border-gray-200 p-7">
             <div className="mb-6">
               <p className="text-xs font-medium tracking-widest uppercase text-gray-400 mb-1">
                 Inventory Status

@@ -44,10 +44,10 @@ export default function Landing() {
       </nav>
 
       {/* Hero */}
-      <section className="max-w-7xl mx-auto px-8 pt-24 pb-20">
-        <div className="grid grid-cols-12 gap-12 items-start">
+      <section className="max-w-7xl mx-auto px-6 md:px-8 pt-16 md:pt-24 pb-16 md:pb-20">
+        <div className="grid grid-cols-12 gap-8 md:gap-12 items-start">
           {/* Left */}
-          <div className="col-span-5 pt-4">
+          <div className="col-span-12 md:col-span-5 pt-4">
             <p className="text-xs font-medium tracking-widest uppercase text-blue-600 mb-6">
               Pharmaceutical Supply Intelligence
             </p>
@@ -80,7 +80,7 @@ export default function Landing() {
           </div>
 
           {/* Right — live preview */}
-          <div className="col-span-7">
+          <div className="col-span-12 md:col-span-7">
             <DashboardPreview />
           </div>
         </div>
@@ -90,12 +90,12 @@ export default function Landing() {
       <div className="border-t border-gray-200" />
 
       {/* Features */}
-      <section className="max-w-7xl mx-auto px-8 py-20">
-        <div className="grid grid-cols-3 gap-0 border border-gray-200">
+      <section className="max-w-7xl mx-auto px-6 md:px-8 py-16 md:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-gray-200">
           {features.map(({ icon: Icon, title, desc }, i) => (
             <div
               key={title}
-              className={`p-10 ${i < features.length - 1 ? 'border-r border-gray-200' : ''}`}
+              className={`p-8 md:p-10 ${i < features.length - 1 ? 'border-b md:border-b-0 md:border-r border-gray-200' : ''}`}
             >
               <Icon size={18} strokeWidth={1.5} className="text-blue-600 mb-5" />
               <h3 className="text-base font-medium text-gray-900 mb-3">{title}</h3>

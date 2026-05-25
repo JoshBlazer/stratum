@@ -2,7 +2,8 @@ import { Fragment, useState, useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import DashboardLayout from '../components/layout/DashboardLayout'
 import { api, type OrderSummary } from '../lib/api'
-import { ordersData, type Order, type OrderStatus, type OrderType } from '../data/ordersData'
+import { type Order, type OrderStatus, type OrderType } from '../data/ordersData'
+import { useOrders } from '../context/OrdersContext'
 import { ArrowRight } from 'lucide-react'
 
 // ─── Status config ────────────────────────────────────────────────────────────
@@ -86,7 +87,7 @@ function KPIStrip({ summary }: { summary: OrderSummary }) {
     { label: 'Pipeline Value',   value: `$${summary.pipelineValue.toLocaleString(undefined, { maximumFractionDigits: 0 })}` },
   ]
   return (
-    <div className="grid grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
       {cards.map(c => (
         <div key={c.label} className="border border-gray-200 bg-white p-6">
           <p className="text-xs font-medium tracking-widest uppercase text-gray-400 mb-3">{c.label}</p>
@@ -114,16 +115,20 @@ function deriveLocalSummary(orders: Order[]): OrderSummary {
 }
 
 export default function Orders() {
-  const [orders,          setOrders]          = useState<Order[]>(ordersData)
-  const [summary,         setSummary]         = useState<OrderSummary>(deriveLocalSummary(ordersData))
+  const { orders: contextOrders } = useOrders()
+  const [apiOrders,       setApiOrders]       = useState<Order[] | null>(null)
+  const [summary,         setSummary]         = useState<OrderSummary>(deriveLocalSummary(contextOrders))
   const [filter,          setFilter]          = useState<Filter>('all')
   const [search,          setSearch]          = useState('')
   const [expandedOrderId, setExpandedOrderId] = useState<string | null>(null)
 
+  const orders = apiOrders ?? contextOrders
+
   useEffect(() => {
     Promise.all([api.orders(), api.ordersSummary()])
-      .then(([o, s]) => { setOrders(o); setSummary(s) })
-      .catch(() => { /* stay on mock data */ })
+      .then(([o, s]) => { setApiOrders(o); setSummary(s) })
+      .catch(() => { setSummary(deriveLocalSummary(contextOrders)) })
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const visible = useMemo(() => {
@@ -155,7 +160,7 @@ export default function Orders() {
 
   return (
     <DashboardLayout title="Orders">
-      <div className="px-8 py-8 max-w-screen-xl space-y-6">
+      <div className="px-4 md:px-8 py-8 max-w-screen-xl space-y-6">
 
         {/* KPI strip */}
         <KPIStrip summary={summary} />

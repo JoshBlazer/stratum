@@ -111,7 +111,7 @@ export default function Dashboard() {
 
   return (
     <DashboardLayout>
-      <div className="px-8 py-8 space-y-6 max-w-screen-xl">
+      <div className="px-4 md:px-8 py-8 space-y-6 max-w-screen-xl">
 
         <div className="flex justify-end">
           <span className={`flex items-center gap-1.5 text-xs ${usingApi ? 'text-emerald-500' : 'text-gray-300'}`}>
@@ -120,7 +120,7 @@ export default function Dashboard() {
           </span>
         </div>
 
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <KPICard
             label="Total SKUs"
             value={kpis.totalSkus}

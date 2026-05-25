@@ -4,6 +4,7 @@ import { ToastProvider } from './context/ToastContext'
 import { SettingsProvider } from './context/SettingsContext'
 import { RealtimeProvider } from './context/RealtimeContext'
 import { CommandPaletteProvider } from './context/CommandPaletteContext'
+import { OrdersProvider } from './context/OrdersContext'
 import ToastContainer from './components/ui/Toast'
 import CommandPalette from './components/ui/CommandPalette'
 import Landing from './pages/Landing'
@@ -20,6 +21,7 @@ export default function App() {
     <AuthProvider>
       <SettingsProvider>
         <RealtimeProvider>
+          <OrdersProvider>
           <ToastProvider>
             <BrowserRouter>
               <CommandPaletteProvider>
@@ -57,6 +59,7 @@ export default function App() {
               <ToastContainer />
             </BrowserRouter>
           </ToastProvider>
+          </OrdersProvider>
         </RealtimeProvider>
       </SettingsProvider>
     </AuthProvider>
